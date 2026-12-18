@@ -51,8 +51,57 @@
     <div class="cta-inner">
         <h2 class="cta-title">Ready to take control?</h2>
         <p class="cta-body">Join thousands of people who track their expenses with Spendly.</p>
-        <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
+        <div class="cta-actions">
+            <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
+            <button type="button" class="btn-ghost" id="watchDemoBtn">See how it works</button>
+        </div>
     </div>
 </section>
 
+<div class="video-modal" id="videoModal" hidden>
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-label="Spendly demo video">
+        <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video">&times;</button>
+        <div class="video-modal-frame">
+            <iframe id="videoModalIframe" src="" title="Spendly demo video"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        // Placeholder demo video — replace this URL when the real one is ready.
+        var DEMO_VIDEO_URL = "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ";
+
+        var modal = document.getElementById("videoModal");
+        var iframe = document.getElementById("videoModalIframe");
+        var openBtn = document.getElementById("watchDemoBtn");
+        var closeBtn = document.getElementById("videoModalClose");
+
+        function openModal() {
+            iframe.src = DEMO_VIDEO_URL;
+            modal.hidden = false;
+        }
+
+        function closeModal() {
+            modal.hidden = true;
+            iframe.src = "";
+        }
+
+        openBtn.addEventListener("click", openModal);
+        closeBtn.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !modal.hidden) closeModal();
+        });
+    })();
+</script>
 {% endblock %}
