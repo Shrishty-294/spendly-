@@ -1,6 +1,14 @@
-from flask import Flask, render_template
+from flask import Flask, redirect, render_template, request, session, url_for
+from werkzeug.security import generate_password_hash
+
+from database.db import create_user, get_db, get_user_by_email, init_db, seed_db
 
 app = Flask(__name__)
+app.secret_key = "dev-secret-key-change-in-production"
+
+with app.app_context():
+    init_db()
+    seed_db()
 
 
 # ------------------------------------------------------------------ #
@@ -12,14 +20,59 @@ def landing():
     return render_template("landing.html")
 
 
-@app.route("/register")
+@app.route("/register", methods=["GET", "POST"])
 def register():
-    return render_template("register.html")
+    if request.method == "GET":
+        return render_template("register.html")
+
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip()
+    password = request.form.get("password", "")
+
+    if not name or not email or not password:
+        return render_template(
+            "register.html",
+            error="Please fill in all fields.",
+            name=name,
+            email=email,
+        )
+
+    if len(password) < 8:
+        return render_template(
+            "register.html",
+            error="Password must be at least 8 characters.",
+            name=name,
+            email=email,
+        )
+
+    if get_user_by_email(email):
+        return render_template(
+            "register.html",
+            error="An account with this email already exists.",
+            name=name,
+            email=email,
+        )
+
+    password_hash = generate_password_hash(password)
+    user_id = create_user(name, email, password_hash)
+    session["user_id"] = user_id
+
+    return redirect(url_for("profile"))
 
 
 @app.route("/login")
 def login():
     return render_template("login.html")
+
+
+@app.route("/terms")
+def terms():
+    return render_template("terms.html")
+
+
+@app.route("/privacy")
+def privacy():
+    return render_template("privacy.html")
 
 
 # ------------------------------------------------------------------ #
