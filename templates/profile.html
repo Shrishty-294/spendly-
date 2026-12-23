@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+    <div class="profile-container">
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-message">{{ messages[0] }}</div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="profile-header">
+            <h1 class="profile-title">Your profile</h1>
+            <p class="profile-subtitle">Account details and activity summary</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">{{ user["name"][0]|upper }}</div>
+            <div class="profile-info">
+                <h2 class="profile-name">{{ user["name"] }}</h2>
+                <p class="profile-email">{{ user["email"] }}</p>
+                <p class="profile-member-since">Member since {{ member_since }}</p>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <span class="stat-value">{{ expense_count }}</span>
+                <span class="stat-label">Expenses logged</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">₹{{ "%.2f"|format(total_spent) }}</span>
+                <span class="stat-label">Total spent</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
