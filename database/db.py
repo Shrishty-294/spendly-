@@ -77,6 +77,30 @@ def create_user(name, email, password_hash):
     return user_id
 
 
+def get_user_by_id(user_id):
+    conn = get_db()
+    user = conn.execute(
+        "SELECT * FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+    conn.close()
+    return user
+
+
+def get_user_expense_summary(user_id):
+    conn = get_db()
+    summary = conn.execute(
+        """
+        SELECT COALESCE(COUNT(*), 0) AS count, COALESCE(SUM(amount), 0.0) AS total
+        FROM expenses
+        WHERE user_id = ?
+        """,
+        (user_id,),
+    ).fetchone()
+    conn.close()
+    return summary
+
+
 def seed_db():
     conn = get_db()
 
