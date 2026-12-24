@@ -621,7 +621,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .profile-container {
-    max-width: var(--auth-width);
+    max-width: var(--max-width);
     margin: 0 auto;
 }
 
@@ -639,6 +639,9 @@ a { color: inherit; text-decoration: none; }
 .profile-header {
     text-align: center;
     margin-bottom: 2rem;
+    max-width: var(--auth-width);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .profile-title {
@@ -662,6 +665,9 @@ a { color: inherit; text-decoration: none; }
     border-radius: var(--radius-md);
     padding: 2rem;
     margin-bottom: 1.5rem;
+    max-width: var(--auth-width);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .profile-avatar {
@@ -699,6 +705,8 @@ a { color: inherit; text-decoration: none; }
 .stats-row {
     display: flex;
     gap: 1.5rem;
+    max-width: var(--auth-width);
+    margin: 0 auto 2.5rem;
 }
 
 .stat-card {
@@ -722,6 +730,109 @@ a { color: inherit; text-decoration: none; }
 .stat-label {
     font-size: 0.8rem;
     color: var(--ink-muted);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-panel {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+}
+
+.panel-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+}
+
+.panel-empty {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.transactions-table th {
+    text-align: left;
+    color: var(--ink-muted);
+    font-weight: 500;
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.transactions-table td {
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--ink-soft);
+}
+
+.transactions-table tr:last-child td {
+    border-bottom: none;
+}
+
+.category-pill {
+    display: inline-block;
+    background: var(--accent-2-light);
+    color: var(--accent-2);
+    border-radius: var(--radius-sm);
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.category-breakdown {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.category-row-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+}
+
+.category-name {
+    font-weight: 500;
+}
+
+.category-amount {
+    color: var(--ink-muted);
+}
+
+.category-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--paper-warm);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.category-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    width: var(--pct, 0%);
 }
 
 /* ------------------------------------------------------------------ */

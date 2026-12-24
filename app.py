@@ -1,19 +1,16 @@
 import os
-from datetime import datetime
 from functools import wraps
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from database.db import (
-    create_user,
-    get_db,
-    get_user_by_email,
-    get_user_by_id,
-    get_user_expense_summary,
-    init_db,
-    seed_db,
+from database.db import create_user, get_db, get_user_by_email, init_db, seed_db
+from database.queries import (
+    get_category_breakdown,
+    get_recent_transactions,
+    get_summary_stats,
 )
+from database.queries import get_user_by_id as get_user_profile
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
@@ -138,19 +135,18 @@ def logout():
 @app.route("/profile")
 @login_required
 def profile():
-    user = get_user_by_id(session["user_id"])
-    summary = get_user_expense_summary(session["user_id"])
-
-    member_since = datetime.strptime(
-        user["created_at"], "%Y-%m-%d %H:%M:%S"
-    ).strftime("%B %Y")
+    user_id = session["user_id"]
+    user = get_user_profile(user_id)
+    summary = get_summary_stats(user_id)
+    transactions = get_recent_transactions(user_id)
+    categories = get_category_breakdown(user_id)
 
     return render_template(
         "profile.html",
         user=user,
-        member_since=member_since,
-        expense_count=summary["count"],
-        total_spent=summary["total"],
+        summary=summary,
+        transactions=transactions,
+        categories=categories,
     )
 
 
