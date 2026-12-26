@@ -168,6 +168,12 @@ def logout():
     return redirect(url_for("landing"))
 
 
+@app.route("/analytics")
+@login_required
+def analytics():
+    return render_template("analytics.html")
+
+
 @app.route("/profile")
 @login_required
 def profile():

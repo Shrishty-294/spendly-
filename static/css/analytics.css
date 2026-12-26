@@ -1,0 +1,231 @@
+/* ------------------------------------------------------------------ */
+/* Analytics — Coming soon (Figma node 246:3)                          */
+/* Page-specific styles, isolated from the shared design system.       */
+/* ------------------------------------------------------------------ */
+
+.analytics-page {
+    position: relative;
+    min-height: calc(100vh - 60px - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 3rem 1.5rem;
+    background: #ffffff;
+}
+
+/* Full-page soft diagonal gradient washes */
+
+.analytics-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.analytics-bg-wash {
+    position: absolute;
+    width: 2048.561px;
+    height: 1540.519px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.analytics-bg-wash--a {
+    left: -65.14px;
+    top: 156.76px;
+}
+
+.analytics-bg-wash--b {
+    left: -759px;
+    top: -621px;
+}
+
+.analytics-bg-wash-bar {
+    width: 1933.864px;
+    height: 723.824px;
+    background: linear-gradient(
+        180deg,
+        rgba(226, 226, 226, 0.1) 1.442%,
+        rgba(226, 226, 226, 0.4) 56.25%,
+        #7c7c7c 100%
+    );
+    filter: blur(50px);
+    flex-shrink: 0;
+}
+
+.analytics-bg-wash--a .analytics-bg-wash-bar {
+    transform: rotate(-27.73deg);
+}
+
+.analytics-bg-wash--b .analytics-bg-wash-bar {
+    transform: rotate(152.27deg);
+}
+
+/* Main card */
+
+.analytics-card {
+    position: relative;
+    z-index: 1;
+    width: 714px;
+    max-width: 100%;
+    height: 665px;
+    max-height: calc(100vh - 60px - 100px - 3rem);
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0px 0px 40px 0px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.analytics-corner {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+}
+
+.analytics-corner img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 220.6px;
+    height: 220.6px;
+    transform: translate(-50%, -50%);
+}
+
+.analytics-corner--bl {
+    left: -69px;
+    top: 541px;
+    transform: rotate(180deg);
+}
+
+.analytics-corner--tr {
+    left: 562px;
+    top: -52px;
+}
+
+/* Content column */
+
+.analytics-content {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 401px;
+    max-width: calc(100% - 3rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 23px;
+}
+
+.analytics-icon {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 71px;
+    height: 71px;
+    padding: 15.214px;
+    background: #0a311a;
+    border-radius: 11.833px;
+}
+
+.analytics-icon img {
+    width: 40.5714px;
+    height: 40.5714px;
+}
+
+.analytics-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    background: #0a311a;
+    border-radius: 12px;
+    font-family: 'Inter', var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.analytics-title {
+    width: 100%;
+    margin: 0;
+    font-family: 'Inter', var(--font-body);
+    font-weight: 600;
+    font-size: 25px;
+    color: #1e2524;
+    text-align: center;
+}
+
+.analytics-subtitle {
+    width: 100%;
+    margin: 0;
+    font-family: 'Inter', var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #747376;
+    text-align: center;
+}
+
+.analytics-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 6px;
+    gap: 4px;
+}
+
+.analytics-loading-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d9d9d9;
+    animation: analytics-loading-cycle 1.5s ease-in-out infinite;
+}
+
+.analytics-loading-dot:nth-child(1) { animation-delay: 0s; }
+.analytics-loading-dot:nth-child(2) { animation-delay: 0.5s; }
+.analytics-loading-dot:nth-child(3) { animation-delay: 1s; }
+
+@keyframes analytics-loading-cycle {
+    0%, 66.667% { background-color: #d9d9d9; }
+    16.667% { background-color: #828282; }
+}
+
+.analytics-footnote {
+    width: 100%;
+    margin: 0;
+    font-family: 'Inter', var(--font-body);
+    font-weight: 500;
+    font-size: 12px;
+    color: #747376;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .analytics-card {
+        height: auto;
+        min-height: 420px;
+    }
+
+    .analytics-content {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 3rem 1.5rem;
+    }
+
+    .analytics-footnote {
+        white-space: normal;
+    }
+}
