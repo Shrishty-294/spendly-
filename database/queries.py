@@ -27,6 +27,21 @@ def get_recent_transactions(user_id, limit=10, date_from=None, date_to=None):
     return [dict(row) for row in rows]
 
 
+def insert_expense(user_id, amount, category, date, description=None):
+    conn = get_db()
+    cursor = conn.execute(
+        """
+        INSERT INTO expenses (user_id, amount, category, date, description)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (user_id, amount, category, date, description or None),
+    )
+    expense_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return expense_id
+
+
 def get_user_by_id(user_id):
     conn = get_db()
     row = conn.execute(

@@ -18,11 +18,11 @@
         {% endwith %}
 
         <div class="profile-header">
-            <h1 class="profile-title">Your profile</h1>
-            <p class="profile-subtitle">Account details and activity summary</p>
+            <h1 class="page-header-title page-header-title--md profile-title">Your profile</h1>
+            <p class="page-header-subtitle page-header-subtitle--md profile-subtitle">Account details and activity summary</p>
         </div>
 
-        <div class="profile-card">
+        <div class="card profile-card">
             <div class="profile-avatar">{{ user["name"][0]|upper }}</div>
             <div class="profile-info">
                 <h2 class="profile-name">{{ user["name"] }}</h2>
@@ -31,7 +31,7 @@
             </div>
         </div>
 
-        <div class="filter-bar">
+        <div class="card filter-bar">
             <div class="filter-presets">
                 <a href="{{ url_for('profile', date_from=presets.this_month[0], date_to=presets.this_month[1]) }}"
                    class="filter-preset {% if date_from == presets.this_month[0] and date_to == presets.this_month[1] %}filter-preset-active{% endif %}">This Month</a>
@@ -51,23 +51,26 @@
         </div>
 
         <div class="stats-row">
-            <div class="stat-card">
+            <div class="card card--tight stat-card">
                 <span class="stat-value">{{ summary["transaction_count"] }}</span>
                 <span class="stat-label">Expenses logged</span>
             </div>
-            <div class="stat-card">
+            <div class="card card--tight stat-card">
                 <span class="stat-value">₹{{ "%.2f"|format(summary["total_spent"]) }}</span>
                 <span class="stat-label">Total spent</span>
             </div>
-            <div class="stat-card">
+            <div class="card card--tight stat-card">
                 <span class="stat-value">{{ summary["top_category"] }}</span>
                 <span class="stat-label">Top category</span>
             </div>
         </div>
 
         <div class="profile-grid">
-            <div class="profile-panel">
-                <h3 class="panel-title">Recent transactions</h3>
+            <div class="card card--tight profile-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">Recent transactions</h3>
+                    <a href="{{ url_for('add_expense') }}" class="btn btn--primary btn--sm">Add Expense</a>
+                </div>
                 {% if transactions %}
                 <table class="transactions-table">
                     <thead>
@@ -94,7 +97,7 @@
                 {% endif %}
             </div>
 
-            <div class="profile-panel">
+            <div class="card card--tight profile-panel">
                 <h3 class="panel-title">Category breakdown</h3>
                 {% if categories %}
                 <ul class="category-breakdown">

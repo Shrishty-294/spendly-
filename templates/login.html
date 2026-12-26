@@ -8,11 +8,11 @@
     <div class="auth-container">
 
         <div class="auth-header">
-            <h1 class="auth-title">Welcome back</h1>
-            <p class="auth-subtitle">Sign in to your Spendly account</p>
+            <h1 class="page-header-title page-header-title--md auth-title">Welcome back</h1>
+            <p class="page-header-subtitle page-header-subtitle--md auth-subtitle">Sign in to your Spendly account</p>
         </div>
 
-        <div class="auth-card">
+        <div class="card auth-card">
             {% if error %}
             <div class="auth-error">{{ error }}</div>
             {% endif %}
@@ -30,7 +30,7 @@
                            class="form-input" placeholder="Your password"
                            required>
                 </div>
-                <button type="submit" class="btn-submit">Sign in</button>
+                <button type="submit" class="btn btn--primary btn--block">Sign in</button>
             </form>
         </div>
 
