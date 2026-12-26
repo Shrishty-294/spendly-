@@ -1,4 +1,5 @@
 import os
+from datetime import date, datetime, timedelta
 from functools import wraps
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
@@ -31,6 +32,41 @@ def login_required(f):
             return redirect(url_for("login"))
         return f(*args, **kwargs)
     return wrapper
+
+
+def _parse_date(value):
+    if not value:
+        return None
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def _resolve_date_range():
+    date_from = _parse_date(request.args.get("date_from"))
+    date_to = _parse_date(request.args.get("date_to"))
+
+    if date_from is None or date_to is None:
+        return None, None
+
+    if date_from > date_to:
+        flash("Start date must be before end date.")
+        return None, None
+
+    return date_from.isoformat(), date_to.isoformat()
+
+
+def _preset_ranges():
+    today = date.today()
+    this_month_start = today.replace(day=1)
+    return {
+        "this_month": (this_month_start.isoformat(), today.isoformat()),
+        # Approximate month windows using fixed day counts, not calendar-accurate.
+        "last_3_months": ((today - timedelta(days=90)).isoformat(), today.isoformat()),
+        "last_6_months": ((today - timedelta(days=180)).isoformat(), today.isoformat()),
+        "all_time": (None, None),
+    }
 
 
 # ------------------------------------------------------------------ #
@@ -136,10 +172,12 @@ def logout():
 @login_required
 def profile():
     user_id = session["user_id"]
+    date_from, date_to = _resolve_date_range()
+
     user = get_user_profile(user_id)
-    summary = get_summary_stats(user_id)
-    transactions = get_recent_transactions(user_id)
-    categories = get_category_breakdown(user_id)
+    summary = get_summary_stats(user_id, date_from, date_to)
+    transactions = get_recent_transactions(user_id, date_from=date_from, date_to=date_to)
+    categories = get_category_breakdown(user_id, date_from, date_to)
 
     return render_template(
         "profile.html",
@@ -147,6 +185,9 @@ def profile():
         summary=summary,
         transactions=transactions,
         categories=categories,
+        date_from=date_from,
+        date_to=date_to,
+        presets=_preset_ranges(),
     )
 
 
