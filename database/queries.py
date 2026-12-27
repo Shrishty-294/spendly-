@@ -13,7 +13,7 @@ def _date_filter_clause(date_from, date_to, params):
 def get_recent_transactions(user_id, limit=10, date_from=None, date_to=None):
     conn = get_db()
     query = """
-        SELECT date, description, category, amount
+        SELECT id, date, description, category, amount
         FROM expenses
         WHERE user_id = ?
     """
@@ -40,6 +40,32 @@ def insert_expense(user_id, amount, category, date, description=None):
     conn.commit()
     conn.close()
     return expense_id
+
+
+def get_expense_by_id(expense_id, user_id):
+    conn = get_db()
+    row = conn.execute(
+        "SELECT id, amount, category, date, description FROM expenses WHERE id = ? AND user_id = ?",
+        (expense_id, user_id),
+    ).fetchone()
+    conn.close()
+    if row is None:
+        return None
+    return dict(row)
+
+
+def update_expense(expense_id, user_id, amount, category, date, description=None):
+    conn = get_db()
+    conn.execute(
+        """
+        UPDATE expenses
+        SET amount = ?, category = ?, date = ?, description = ?
+        WHERE id = ? AND user_id = ?
+        """,
+        (amount, category, date, description or None, expense_id, user_id),
+    )
+    conn.commit()
+    conn.close()
 
 
 def get_user_by_id(user_id):
