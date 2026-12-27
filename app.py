@@ -2,15 +2,17 @@ import os
 from datetime import date, datetime, timedelta
 from functools import wraps
 
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from database.db import CATEGORIES, create_user, get_db, get_user_by_email, init_db, seed_db
 from database.queries import (
     get_category_breakdown,
+    get_expense_by_id,
     get_recent_transactions,
     get_summary_stats,
     insert_expense,
+    update_expense,
 )
 from database.queries import get_user_by_id as get_user_profile
 
@@ -267,9 +269,85 @@ def add_expense():
     return redirect(url_for("profile"))
 
 
-@app.route("/expenses/<int:id>/edit")
+@app.route("/expenses/<int:id>/edit", methods=["GET", "POST"])
+@login_required
 def edit_expense(id):
-    return "Edit expense — coming in Step 8"
+    expense = get_expense_by_id(id, session["user_id"])
+    if expense is None:
+        abort(404)
+
+    if request.method == "GET":
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=CATEGORIES,
+            amount=expense["amount"],
+            category=expense["category"],
+            date=expense["date"],
+            description=expense["description"] or "",
+        )
+
+    amount_raw = request.form.get("amount", "")
+    category = request.form.get("category", "")
+    date_raw = request.form.get("date", "")
+    description = request.form.get("description", "").strip() or None
+
+    try:
+        amount = float(amount_raw)
+        if amount <= 0:
+            raise ValueError
+    except ValueError:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=CATEGORIES,
+            error="Please enter a valid amount greater than 0.",
+            amount=amount_raw,
+            category=category,
+            date=date_raw,
+            description=description or "",
+        )
+
+    if category not in CATEGORIES:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=CATEGORIES,
+            error="Please choose a valid category.",
+            amount=amount_raw,
+            category=category,
+            date=date_raw,
+            description=description or "",
+        )
+
+    expense_date = _parse_date(date_raw)
+    if expense_date is None:
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=CATEGORIES,
+            error="Please enter a valid date.",
+            amount=amount_raw,
+            category=category,
+            date=date_raw,
+            description=description or "",
+        )
+
+    if expense_date > date.today():
+        return render_template(
+            "edit_expense.html",
+            expense=expense,
+            categories=CATEGORIES,
+            error="Date cannot be in the future.",
+            amount=amount_raw,
+            category=category,
+            date=date_raw,
+            description=description or "",
+        )
+
+    update_expense(id, session["user_id"], amount, category, expense_date.isoformat(), description)
+    flash("Expense updated.")
+    return redirect(url_for("profile"))
 
 
 @app.route("/expenses/<int:id>/delete")

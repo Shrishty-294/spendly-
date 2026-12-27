@@ -814,6 +814,16 @@ form .btn--block { padding: 0.7rem; font-size: 0.95rem; margin-top: 0.5rem; bord
     font-size: 0.75rem;
 }
 
+.table-action-link {
+    color: var(--accent);
+    font-weight: 500;
+    transition: color var(--transition-base);
+}
+
+.table-action-link:hover {
+    color: var(--accent-hover);
+}
+
 .category-breakdown {
     list-style: none;
     display: flex;
