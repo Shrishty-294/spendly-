@@ -306,11 +306,15 @@ def test_post_delete_expense_twice_second_call_returns_404(client, user, expense
 def test_post_delete_expense_sql_injection_attempt_in_id_returns_404(client, user, injection_id):
     login(client, user)
 
+    conn = db.get_db()
+    count_before = conn.execute("SELECT COUNT(*) AS c FROM expenses").fetchone()["c"]
+    conn.close()
+
     response = client.post(f"/expenses/{injection_id}/delete")
     assert response.status_code == 404, "Malicious id strings must not match the int converter"
 
-    # Table must still exist and be queryable (not dropped).
+    # Table must still exist and be queryable (not dropped), and no rows removed.
     conn = db.get_db()
-    count = conn.execute("SELECT COUNT(*) AS c FROM expenses").fetchone()["c"]
+    count_after = conn.execute("SELECT COUNT(*) AS c FROM expenses").fetchone()["c"]
     conn.close()
-    assert count == 0
+    assert count_after == count_before
